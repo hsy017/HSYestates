@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HSYestates — Find Your Home</title>
+  <meta name="description" content="HSYestates — browse houses, apartments, and villas for sale or rent. Save your favourites, estimate monthly costs, request tours, and submit offers.">
+  <meta name="theme-color" content="#0A0A0B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23141416' stroke='%23D4AF37' stroke-width='1.5'/%3E%3Cpath d='M5.5 19.5 13.5 9.5 21.5 19.5' fill='none' stroke='%23D4AF37' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11.5 23 19 13.5 26.5 23' fill='none' stroke='%23F4F4F5' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = "dark";
+      try { t = localStorage.getItem("hsy-theme") || "dark"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ── Landing-page hero overrides ── */
+    .hero-landing {
+      min-height: 100vh;
+      align-items: center;
+      padding: 100px 0 80px;
+    }
+    .hero-landing .hero-copy {
+      max-width: 680px;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-ctas .btn {
+      min-width: 160px;
+      justify-content: center;
+      font-size: 1rem;
+      padding: 14px 28px;
+    }
+    /* wider lede on landing */
+    .hero-landing .lede {
+      max-width: 560px;
+      font-size: 1.1rem;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+
+  <!-- ── Header ── -->
+  <header class="site-header" id="top">
+    <div class="wrap header-bar">
+      <a class="logo" href="home.html">
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#141416" stroke="var(--accent)" stroke-width="1.5"/>
+          <path d="M5.5 19.5 13.5 9.5 21.5 19.5" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11.5 23 19 13.5 26.5 23" fill="none" stroke="#F4F4F5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-wordmark"><strong>HSY</strong><span>ESTATES</span></span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Light / dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main id="main-content">
+    <section class="hero hero-landing" aria-label="Welcome to HSYestates">
+      <div class="wrap hero-copy">
+        <p class="eyebrow">Residential brokerage</p>
+        <h1>Find a home that fits&nbsp;the way you live.</h1>
+        <p class="lede">
+          HSYestates is your all-in-one platform for buying, renting, and listing
+          residential properties. Browse houses, apartments, and villas across the
+          country — save your favourites, estimate monthly mortgage costs, request
+          private tours, and submit offers, all in one place.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="auth.html?mode=signup">Log in / Sign up</a>
+          <a class="btn btn-ghost" href="index.html">View Listings</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="footer" id="contact">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="logo" href="home.html">
+          <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" rx="8" fill="#141416" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M5.5 19.5 13.5 9.5 21.5 19.5" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.5 23 19 13.5 26.5 23" fill="none" stroke="#F4F4F5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="logo-wordmark"><strong>HSY</strong><span>ESTATES</span></span>
+        </a>
+        <p class="tagline">Connecting people with spaces they love. Buy, sell, or rent residential properties with confidence and transparency.</p>
+        <ul class="social">
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 11v5M8 8h.01M12 16v-3.2a2 2 0 0 1 4 0V16M12 11v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></li>
+          <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 5h3.2l3.3 4.6L15.2 5H19l-5.2 6.7L19.4 19h-3.2l-3.6-5L8.6 19H5l5.5-7.1L5 5z"/></svg></a></li>
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Explore</h2>
+        <ul class="link-list">
+          <li><a href="index.html#listings" data-preset="sale">Properties for Sale</a></li>
+          <li><a href="index.html#listings" data-preset="rent">Rentals &amp; Apartments</a></li>
+          <li><a href="index.html#listings" data-preset="featured">Featured Listings</a></li>
+          <li><a href="index.html#neighborhoods">Neighborhood Guides</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Contact Us</h2>
+        <ul class="contact-list">
+          <li>
+            <span>Address</span>
+            742 Mercer Avenue, Suite 400, Metropolis, NY
+          </li>
+          <li>
+            <span>Phone</span>
+            <a href="tel:+12125550194">(212) 555-0194</a>
+          </li>
+          <li>
+            <span>Email</span>
+            <a href="mailto:hello@hsyestates.com">hello@hsyestates.com</a>
+          </li>
+          <li>
+            <span>Hours</span>
+            Mon – Sat: 9:00 AM – 6:00 PM
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Stay Updated</h2>
+        <p class="tagline">Get the latest listings and market updates delivered to your inbox.</p>
+        <form class="newsletter" id="newsletter-form" onsubmit="handleNewsletter(event)">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+        <p id="newsletter-msg" style="margin-top:8px;font-size:.85rem;display:none"></p>
+      </div>
+    </div>
+
+    <div class="wrap legal-bar">
+      <p>© 2026 HSYestates. All rights reserved.</p>
+      <nav aria-label="Legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="index.html#cookies">Cookie Settings</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ── Scripts ── -->
+  <script>
+    /* ── Theme toggle ── */
+    (function () {
+      const btn = document.getElementById("theme-toggle");
+      const root = document.documentElement;
+      function apply(t) {
+        root.setAttribute("data-theme", t);
+        try { localStorage.setItem("hsy-theme", t); } catch (e) {}
+        btn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      }
+      btn.addEventListener("click", function () {
+        apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    })();
+
+    /* ── Newsletter (lightweight, no script.js dependency) ── */
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const email = document.getElementById("newsletter-email").value.trim();
+      const msg = document.getElementById("newsletter-msg");
+      fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          msg.textContent = d.message || "You're subscribed!";
+          msg.style.color = "var(--accent)";
+          msg.style.display = "block";
+          document.getElementById("newsletter-form").reset();
+        })
+        .catch(function () {
+          msg.textContent = "Couldn't subscribe — please try again.";
+          msg.style.color = "var(--error, #e55)";
+          msg.style.display = "block";
+        });
+    }
+    /* ── Page exit transition for internal links ── */
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.addEventListener("pageshow", function () {
+        document.body.classList.remove("is-leaving");
+      });
+      if (reduce) return;
+      document.addEventListener("click", function (e) {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        var link = e.target.closest("a[href]");
+        if (!link) return;
+        var href = link.getAttribute("href");
+        if (!href || href.startsWith("#") || link.target === "_blank") return;
+        var url = new URL(link.href, window.location.href);
+        if (url.origin !== window.location.origin || url.pathname === window.location.pathname && url.search === window.location.search) return;
+        e.preventDefault();
+        document.body.classList.add("is-leaving");
+        window.setTimeout(function () {
+          window.location.href = url.toString();
+        }, 650);
+      });
+    })();
+  </script>
+</body>
+</html>

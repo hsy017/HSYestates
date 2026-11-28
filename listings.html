@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Properties — HSYestates</title>
+  <meta name="description" content="Browse all residential properties for sale or rent on HSYestates in a full vertical directory.">
+  <meta name="theme-color" content="#0A0A0B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23141416' stroke='%23D4AF37' stroke-width='1.5'/%3E%3Cpath d='M5.5 19.5 13.5 9.5 21.5 19.5' fill='none' stroke='%23D4AF37' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11.5 23 19 13.5 26.5 23' fill='none' stroke='%23F4F4F5' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = "dark";
+      try { t = localStorage.getItem("hsy-theme") || "dark"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="all-listings-page">
+  <a class="skip" href="#listings">Skip to all listings</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-bar">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#141416" stroke="var(--accent)" stroke-width="1.5"/>
+          <path d="M5.5 19.5 13.5 9.5 21.5 19.5" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11.5 23 19 13.5 26.5 23" fill="none" stroke="#F4F4F5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-wordmark"><strong>HSY</strong><span>ESTATES</span></span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost nav-drawer-trigger" id="nav-drawer-open" aria-haspopup="dialog" aria-controls="nav-drawer-overlay" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="all-listings-banner" aria-label="All Properties Header">
+      <div class="wrap all-listings-banner-inner">
+        <a class="btn btn-ghost back-listings-btn" href="index.html">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Back to Overview</span>
+        </a>
+        <p class="eyebrow">Complete directory</p>
+        <h1>All Available Properties</h1>
+        <p class="lede">Every home, apartment, and villa currently on HSYestates, arranged in a single vertical view for effortless browsing.</p>
+      </div>
+    </section>
+
+    <section class="section" id="listings">
+      <div class="wrap">
+        <form class="search-panel all-listings-search" id="search-form" role="search">
+          <label class="field">
+            <span>Location</span>
+            <input id="keyword" type="search" placeholder="City, address, or keyword" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Listing Type</span>
+            <select id="listing-type">
+              <option value="all">All</option>
+              <option value="sale">Buy</option>
+              <option value="rent">Rent</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Property Type</span>
+            <select id="property-type">
+              <option value="all">All</option>
+              <option value="house">House</option>
+              <option value="apartment">Apartment</option>
+              <option value="villa">Villa</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Min Price</span>
+            <input id="min-price" type="number" min="0" step="1" inputmode="numeric" placeholder="No min">
+          </label>
+          <label class="field">
+            <span>Max Price</span>
+            <input id="max-price" type="number" min="0" step="1" inputmode="numeric" placeholder="No max">
+          </label>
+          <button class="btn btn-primary search-submit" type="submit">Search</button>
+        </form>
+
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <div>
+              <p class="control-label" id="bed-label">Bedrooms</p>
+              <div class="pills" id="bed-filters" role="group" aria-labelledby="bed-label">
+                <button type="button" class="pill is-active" data-beds="0" aria-pressed="true">Any</button>
+                <button type="button" class="pill" data-beds="1" aria-pressed="false">1+</button>
+                <button type="button" class="pill" data-beds="2" aria-pressed="false">2+</button>
+                <button type="button" class="pill" data-beds="3" aria-pressed="false">3+</button>
+                <button type="button" class="pill" data-beds="4" aria-pressed="false">4+</button>
+              </div>
+            </div>
+            <div>
+              <p class="control-label" id="bath-label">Bathrooms</p>
+              <div class="pills" id="bath-filters" role="group" aria-labelledby="bath-label">
+                <button type="button" class="pill is-active" data-baths="0" aria-pressed="true">Any</button>
+                <button type="button" class="pill" data-baths="1" aria-pressed="false">1+</button>
+                <button type="button" class="pill" data-baths="2" aria-pressed="false">2+</button>
+                <button type="button" class="pill" data-baths="3" aria-pressed="false">3+</button>
+              </div>
+            </div>
+          </div>
+          <div class="sort-box">
+            <label class="control-label" for="sort-select">Sort by</label>
+            <select id="sort-select">
+              <option value="featured">Featured</option>
+              <option value="newest">Newest</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="sqft-desc">Size: Largest first</option>
+            </select>
+            <p id="sort-hint" class="hint" hidden>Price sort uses the listed amount, so monthly rents and sale prices are ordered as numbers.</p>
+          </div>
+        </div>
+
+        <div class="amenity-bar">
+          <p class="control-label" id="amenity-label">Amenities</p>
+          <div class="pills amenity-pills" id="amenity-filters" role="group" aria-labelledby="amenity-label"></div>
+        </div>
+
+        <div class="results-row">
+          <p id="results-count" class="results-count" aria-live="polite">Loading homes…</p>
+          <div class="results-actions">
+            <div id="filter-chips" class="chips"></div>
+            <button type="button" class="text-btn" data-clear="all">Clear filters</button>
+          </div>
+        </div>
+
+        <div class="grid all-listings-grid" id="grid" aria-live="polite">
+          <p class="loading">Loading homes…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" rx="8" fill="#141416" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M5.5 19.5 13.5 9.5 21.5 19.5" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.5 23 19 13.5 26.5 23" fill="none" stroke="#F4F4F5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="logo-wordmark"><strong>HSY</strong><span>ESTATES</span></span>
+        </a>
+        <p class="tagline">Connecting people with spaces they love. Buy, sell, or rent residential properties with confidence and transparency.</p>
+        <ul class="social">
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 11v5M8 8h.01M12 16v-3.2a2 2 0 0 1 4 0V16M12 11v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></li>
+          <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M5 5h3.2l3.3 4.6L15.2 5H19l-5.2 6.7L19.4 19h-3.2l-3.6-5L8.6 19H5l5.5-7.1L5 5z"/></svg></a></li>
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6l.4-3H13v-2c0-.6.4-1 1-1z"/></svg></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Explore</h2>
+        <ul class="link-list">
+          <li><a href="#listings" data-preset="sale">Properties for Sale</a></li>
+          <li><a href="#listings" data-preset="rent">Rentals &amp; Apartments</a></li>
+          <li><a href="#listings" data-preset="featured">Featured Listings</a></li>
+          <li><a href="index.html#neighborhoods">Neighborhood Guides</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Contact Us</h2>
+        <ul class="contact-list">
+          <li>
+            <span>Address</span>
+            742 Mercer Avenue, Suite 400, Metropolis, NY
+          </li>
+          <li>
+            <span>Phone</span>
+            <a href="tel:+12125550194">(212) 555-0194</a>
+          </li>
+          <li>
+            <span>Email</span>
+            <a href="mailto:hello@hsyestates.com">hello@hsyestates.com</a>
+          </li>
+          <li>
+            <span>Hours</span>
+            Mon – Sat: 9:00 AM – 6:00 PM
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Stay Updated</h2>
+        <p class="tagline">Get the latest listings and market updates delivered to your inbox.</p>
+        <form class="newsletter" id="newsletter-form">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="wrap legal-bar">
+      <p>© 2026 HSYestates. All rights reserved.</p>
+      <nav aria-label="Legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="#cookies" data-legal="cookies">Cookie Settings</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="compare-bar" id="compare-bar" hidden>
+    <div class="wrap compare-bar-inner">
+      <div class="compare-summary">
+        <span class="compare-label">Compare (<span id="compare-count">0</span>/3)</span>
+        <div class="compare-thumbs" id="compare-thumbs"></div>
+      </div>
+      <div class="compare-actions">
+        <button type="button" class="text-btn" id="compare-clear">Clear</button>
+        <button type="button" class="btn btn-primary" id="open-compare">Compare</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay drawer-overlay" id="nav-drawer-overlay" data-backdrop="navDrawer" inert>
+    <aside class="drawer-panel nav-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="nav-drawer-title">
+      <div class="drawer-head">
+        <div>
+          <h2 id="nav-drawer-title">Menu</h2>
+          <p>Account, listings &amp; preferences</p>
+        </div>
+        <button type="button" class="icon-btn" data-close="navDrawer" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <nav class="nav-drawer-body" aria-label="Site menu">
+        <div class="nav-drawer-top-row">
+          <div class="auth-nav nav-drawer-auth" id="auth-guest">
+            <a class="btn btn-ghost nav-drawer-login" href="auth.html?mode=login" id="nav-login" data-initial-focus>Log in</a>
+          </div>
+          <div class="auth-nav nav-drawer-auth" id="auth-user" hidden>
+            <a class="btn btn-ghost nav-drawer-profile" href="profile.html" id="nav-profile" data-initial-focus>
+              <span class="user-avatar" id="user-avatar"></span>
+              <span class="user-name" id="user-name">Profile</span>
+            </a>
+          </div>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Light / dark mode">
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-primary nav-drawer-btn" id="open-list" aria-haspopup="dialog" aria-controls="list-overlay">
+          List a Property
+        </button>
+
+        <button type="button" class="btn btn-ghost nav-drawer-btn" id="open-saved" aria-haspopup="dialog" aria-controls="saved-overlay">
+          <span>Saved Homes</span>
+          <span class="count" data-saved-count>0</span>
+        </button>
+
+        <a class="btn btn-ghost nav-drawer-btn" href="#contact" data-preset="contact">Contact</a>
+        <button type="button" class="btn btn-ghost nav-drawer-btn nav-drawer-logout" id="nav-logout" hidden>Log out</button>
+      </nav>
+    </aside>
+  </div>
+
+  <div class="overlay drawer-overlay" id="saved-overlay" data-backdrop="saved" inert>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="saved-title">
+      <div class="drawer-head">
+        <div>
+          <h2 id="saved-title">Saved &amp; Activity</h2>
+          <p><span data-saved-count>0</span> saved · <span data-tours-count>0</span> tours · <span data-offers-count>0</span> offers</p>
+        </div>
+        <button type="button" class="icon-btn" data-close="saved" aria-label="Close saved homes">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="drawer-tabs" role="tablist" aria-label="Saved drawer views">
+        <button type="button" class="drawer-tab is-active" role="tab" id="tab-saved" aria-selected="true" data-drawer-tab="saved">Saved (<span data-saved-count>0</span>)</button>
+        <button type="button" class="drawer-tab" role="tab" id="tab-tours" aria-selected="false" data-drawer-tab="tours">Tours (<span data-tours-count>0</span>)</button>
+        <button type="button" class="drawer-tab" role="tab" id="tab-offers" aria-selected="false" data-drawer-tab="offers">Offers (<span data-offers-count>0</span>)</button>
+      </div>
+      <div class="drawer-pane" id="pane-saved" role="tabpanel" aria-labelledby="tab-saved">
+        <p id="saved-empty" class="empty-copy">Homes you save with the heart will show up here.</p>
+        <ul id="saved-list" class="saved-list"></ul>
+      </div>
+      <div class="drawer-pane" id="pane-tours" role="tabpanel" aria-labelledby="tab-tours" hidden>
+        <p id="tours-empty" class="empty-copy">Tour requests you submit on a property will show up here.</p>
+        <ul id="tours-list" class="saved-list"></ul>
+      </div>
+      <div class="drawer-pane" id="pane-offers" role="tabpanel" aria-labelledby="tab-offers" hidden>
+        <p id="offers-empty" class="empty-copy">Sign in and submit an offer or rental application to see it here.</p>
+        <ul id="offers-list" class="saved-list"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="overlay modal-overlay" id="list-overlay" data-backdrop="list" inert>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="list-title">
+      <button type="button" class="icon-btn close-float" data-close="list" aria-label="Close listing form">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-copy">
+        <h2 id="list-title">List a Property</h2>
+        <p class="fine" id="list-subtitle">Add a listing to the HSYestates board.</p>
+        <form id="list-form" class="form-grid">
+          <input type="hidden" name="editId" value="">
+          <label class="full">Title
+            <input name="title" data-initial-focus required maxlength="80" placeholder="Harbor House">
+          </label>
+          <label class="full">Address
+            <input name="address" required maxlength="120" placeholder="18 Willow Creek Drive">
+          </label>
+          <label>City
+            <input name="city" required maxlength="60" placeholder="Metropolis">
+          </label>
+          <label>State
+            <input name="region" maxlength="20" placeholder="NY">
+          </label>
+          <label>ZIP
+            <input name="zip" maxlength="12" placeholder="10001">
+          </label>
+          <label>Listing type
+            <select name="status" required>
+              <option value="sale">For Sale</option>
+              <option value="rent">For Rent</option>
+            </select>
+          </label>
+          <label>Property type
+            <select name="type" required>
+              <option value="house">House</option>
+              <option value="apartment">Apartment</option>
+              <option value="villa">Villa</option>
+            </select>
+          </label>
+          <label>Price (USD)
+            <input name="price" type="number" min="1" step="1" required placeholder="650000">
+          </label>
+          <label>Beds
+            <input name="beds" type="number" min="0" step="1" required value="3">
+          </label>
+          <label>Baths
+            <input name="baths" type="number" min="0" step="0.5" required value="2">
+          </label>
+          <label>Sq. Ft.
+            <input name="sqft" type="number" min="1" step="1" required placeholder="1800">
+          </label>
+          <label>Year built
+            <input name="yearBuilt" type="number" min="1800" max="2035" step="1" placeholder="2024">
+          </label>
+          <label class="full">Parking
+            <input name="parking" maxlength="60" placeholder="2-car garage">
+          </label>
+          <label class="full">Primary Image URL
+            <input name="image" type="url" placeholder="https://images.unsplash.com/...">
+          </label>
+          <label class="full">Extra Gallery URLs (optional, one per line)
+            <textarea name="extraImages" rows="2" placeholder="https://images.unsplash.com/..."></textarea>
+          </label>
+          <fieldset class="amenities-fieldset full">
+            <legend>Amenities</legend>
+            <div class="amenities-checks" id="form-amenities"></div>
+          </fieldset>
+          <label class="full">Description
+            <textarea name="description" rows="4" required maxlength="600" placeholder="What should a buyer or renter know?"></textarea>
+          </label>
+          <label class="check full">
+            <input name="featured" type="checkbox">
+            Mark as featured
+          </label>
+          <div class="form-actions full">
+            <button class="btn btn-ghost" type="button" data-close="list">Cancel</button>
+            <button class="btn btn-primary" type="submit" id="list-submit-btn">Add listing</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay modal-overlay" id="details-overlay" data-backdrop="details" inert>
+    <div class="modal-panel wide" role="dialog" aria-modal="true" aria-labelledby="details-title">
+      <button type="button" class="icon-btn close-float" data-close="details" aria-label="Close property details">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div id="details-panel"></div>
+    </div>
+  </div>
+
+  <div class="overlay modal-overlay" id="compare-overlay" data-backdrop="compare" inert>
+    <div class="modal-panel wide" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+      <button type="button" class="icon-btn close-float" data-close="compare" aria-label="Close comparison">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-copy">
+        <h2 id="compare-title">Compare Properties</h2>
+        <p class="fine">Side-by-side breakdown of specs, estimated monthly payment, and amenities.</p>
+        <div id="compare-table-wrap" class="compare-table-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay modal-overlay" id="legal-overlay" data-backdrop="legal" inert>
+    <div class="modal-panel" id="legal-dialog" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+      <button type="button" class="icon-btn close-float" data-close="legal" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-copy">
+        <div class="legal-pane" data-legal-pane="privacy">
+          <h2 id="privacy-title" tabindex="-1">Privacy Policy</h2>
+          <p class="fine">Account &amp; data handling policy.</p>
+          <p>Account passwords are salted and hashed with scrypt on the server, and sign-in sessions use HttpOnly cookies. Saved homes, custom listings, tour requests, and property offers are stored by the backend server.</p>
+          <p>Questions about this policy can be sent to <a href="mailto:hello@hsyestates.com">hello@hsyestates.com</a>.</p>
+        </div>
+        <div class="legal-pane" data-legal-pane="terms" hidden>
+          <h2 id="terms-title" tabindex="-1">Terms of Service</h2>
+          <p class="fine">Platform terms for HSYestates.</p>
+          <p>Listings, prices, and monthly estimates on this site are illustrations for browsing. A payment figure is principal and interest only and is not a loan offer, appraisal, or commitment to rent or sell a home.</p>
+          <p>Tour requests and purchase offers are recorded by the HSYestates backend when submitted.</p>
+        </div>
+        <div class="legal-pane" data-legal-pane="cookies" hidden>
+          <h2 id="cookies-title" tabindex="-1">Cookie Settings</h2>
+          <p class="fine">Essential session cookies keep you signed in securely.</p>
+          <form id="cookie-form" class="cookie-form">
+            <label class="check"><input type="checkbox" checked disabled> Essential session &amp; storage (always on)</label>
+            <label class="check"><input name="analytics" type="checkbox" checked> Product analytics</label>
+            <button class="btn btn-primary" type="submit">Save preferences</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay modal-overlay" id="auth-prompt-overlay" data-backdrop="authPrompt" inert>
+    <div class="modal-panel modal-narrow" role="dialog" aria-modal="true" aria-labelledby="auth-prompt-title">
+      <button type="button" class="icon-btn close-float" data-close="authPrompt" aria-label="Close login prompt">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-copy auth-prompt-copy">
+        <p class="eyebrow">Account required</p>
+        <h2 id="auth-prompt-title">Sign in to buy a property</h2>
+        <p class="fine" id="auth-prompt-text">Log in or create a free HSYestates account to submit a purchase offer or rental application. You can also close this window to keep browsing.</p>
+        <div class="auth-prompt-actions">
+          <a class="btn btn-primary" id="auth-prompt-login" href="auth.html?mode=login" data-initial-focus>Log in</a>
+          <a class="btn btn-ghost" id="auth-prompt-signup" href="auth.html?mode=signup">Sign up</a>
+        </div>
+        <button type="button" class="text-btn auth-prompt-dismiss" data-close="authPrompt">Close and keep browsing</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay modal-overlay" id="buy-overlay" data-backdrop="buy" inert>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="buy-title">
+      <button type="button" class="icon-btn close-float" data-close="buy" aria-label="Close purchase form">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-copy">
+        <h2 id="buy-title">Complete Your Offer</h2>
+        <p class="fine" id="buy-summary"></p>
+        <form id="buy-form" class="form-grid">
+          <label>Full Name
+            <input name="name" data-initial-focus required maxlength="80">
+          </label>
+          <label>Email
+            <input name="email" type="email" required maxlength="120">
+          </label>
+          <label id="buy-amount-label">Offer Amount (USD)
+            <input name="amount" type="number" min="1" step="1" required>
+          </label>
+          <label id="buy-method-label">Financing Type
+            <select name="method" required>
+              <option value="Mortgage Financing">Mortgage Financing</option>
+              <option value="Cash Purchase">Cash Purchase</option>
+              <option value="Pre-approved Loan">Pre-approved Loan</option>
+            </select>
+          </label>
+          <label class="full">Notes for the Advisor (optional)
+            <textarea name="notes" rows="3" maxlength="400" placeholder="Preferred closing timeline or contingencies."></textarea>
+          </label>
+          <div class="form-actions full">
+            <button class="btn btn-ghost" type="button" data-close="buy">Cancel</button>
+            <button class="btn btn-primary" type="submit" id="buy-submit-btn">Submit Offer</button>
+          </div>
+        </form>
+        <div id="buy-success" class="form-success" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

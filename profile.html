@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Profile — HSYestates</title>
+  <meta name="description" content="View and edit your HSYestates profile, contact information, profile picture, and listed properties.">
+  <meta name="theme-color" content="#0A0A0B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23141416' stroke='%23D4AF37' stroke-width='1.5'/%3E%3Cpath d='M5.5 19.5 13.5 9.5 21.5 19.5' fill='none' stroke='%23D4AF37' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11.5 23 19 13.5 26.5 23' fill='none' stroke='%23F4F4F5' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = "dark";
+      try { t = localStorage.getItem("hsy-theme") || "dark"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#profile-main">Skip to profile</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-bar">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#141416" stroke="var(--accent)" stroke-width="1.5"/>
+          <path d="M5.5 19.5 13.5 9.5 21.5 19.5" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11.5 23 19 13.5 26.5 23" fill="none" stroke="#F4F4F5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-wordmark"><strong>HSY</strong><span>ESTATES</span></span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost nav-drawer-trigger" id="nav-drawer-open" aria-haspopup="dialog" aria-controls="nav-drawer-overlay" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="profile-main" class="profile-main">
+    <div class="wrap">
+      <div id="profile-guest" class="profile-guest-card" hidden>
+        <p class="eyebrow">Account access</p>
+        <h1>Sign in to view your profile</h1>
+        <p class="fine">Log in to manage your personal details, profile picture, and listed properties.</p>
+        <div class="profile-guest-actions">
+          <a class="btn btn-primary" href="auth.html?mode=login">Log in / Sign up</a>
+          <a class="btn btn-ghost" href="index.html">Back to listings</a>
+        </div>
+      </div>
+
+      <div id="profile-content" class="profile-shell" hidden>
+        <section class="profile-card profile-hero-card" aria-label="Profile overview">
+          <div class="profile-identity">
+            <div class="profile-avatar-lg" id="profile-avatar-preview">HS</div>
+            <div class="profile-identity-copy">
+              <p class="eyebrow">Member profile</p>
+              <h1 id="profile-display-name">Loading…</h1>
+              <p class="fine" id="profile-display-email"></p>
+              <div class="profile-meta-chips" id="profile-meta-chips"></div>
+            </div>
+          </div>
+          <div class="profile-avatar-controls">
+            <input type="file" id="avatar-file-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            <button type="button" class="btn btn-ghost" id="avatar-upload-btn">Upload Photo</button>
+            <button type="button" class="text-btn text-btn-danger" id="avatar-remove-btn" hidden>Remove</button>
+          </div>
+        </section>
+
+        <section class="profile-card" aria-labelledby="edit-profile-title">
+          <div class="profile-section-head">
+            <div>
+              <h2 id="edit-profile-title">Edit Profile Details</h2>
+              <p class="fine">Update your name, contact info, profession, gender, or profile picture.</p>
+            </div>
+          </div>
+
+          <form id="profile-form" class="form-grid">
+            <label>Full Name
+              <input name="name" required maxlength="80" autocomplete="name" placeholder="Your full name">
+            </label>
+            <label>Email
+              <input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@email.com">
+            </label>
+            <label>Contact Number (optional)
+              <input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="(+92) 300 1234567">
+            </label>
+            <label>Gender (optional)
+              <select name="gender" id="profile-gender">
+                <option value="">Prefer not to say</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Non-binary">Non-binary</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>Profession (optional)
+              <input name="profession" maxlength="80" placeholder="Architect, Engineer, Investor…">
+            </label>
+            <label>Profile Picture URL (optional)
+              <input name="avatarUrl" type="text" maxlength="700000" placeholder="https://... or upload a photo above">
+            </label>
+            <div class="form-actions full">
+              <a class="btn btn-ghost" href="index.html">Back to Listings</a>
+              <button class="btn btn-primary" type="submit" id="profile-save-btn">Save Profile</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="profile-card" aria-labelledby="my-listings-title">
+          <div class="profile-section-head">
+            <div>
+              <h2 id="my-listings-title">My Listed Properties (<span id="my-listings-count">0</span>)</h2>
+              <p class="fine">Properties you have published to the HSYestates board.</p>
+            </div>
+            <a class="btn btn-primary" href="index.html#listings">Browse Board</a>
+          </div>
+          <div id="my-listings-list" class="profile-listings-list">
+            <p class="fine">Loading your properties…</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="logo" href="index.html">
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" style="fill:var(--accent)"/>
+            <path d="M8 14.5 16 8l8 6.5V24H8V14.5z" fill="none" style="stroke:var(--on-accent)" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M13.5 24v-5.5h5V24" fill="none" style="stroke:var(--on-accent)" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <span>HSYestates</span>
+        </a>
+        <p class="tagline">Connecting people with spaces they love. Buy, sell, or rent residential properties with confidence and transparency.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul class="link-list">
+          <li><a href="index.html">Featured Homes</a></li>
+          <li><a href="listings.html">All Properties</a></li>
+          <li><a href="home.html">Welcome Page</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact Us</h2>
+        <ul class="contact-list">
+          <li><span>Address</span>Haji Rehmatullah Road, Quetta</li>
+          <li><span>Phone</span><a href="tel:+923361184200">(+92) 3361184200</a></li>
+          <li><span>Email</span><a href="mailto:hello@hsyestates.com">hello@hsyestates.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <p class="tagline">Mon – Sat: 9:00 AM – 6:00 PM</p>
+      </div>
+    </div>
+    <div class="wrap legal-bar">
+      <p>© 2026 HSYestates. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="overlay drawer-overlay" id="nav-drawer-overlay" data-backdrop="navDrawer" inert>
+    <aside class="drawer-panel nav-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="nav-drawer-title">
+      <div class="drawer-head">
+        <div>
+          <h2 id="nav-drawer-title">Menu</h2>
+          <p>Account, listings &amp; preferences</p>
+        </div>
+        <button type="button" class="icon-btn" data-close="navDrawer" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <nav class="nav-drawer-body" aria-label="Site menu">
+        <div class="nav-drawer-top-row">
+          <div class="auth-nav nav-drawer-auth" id="auth-guest">
+            <a class="btn btn-ghost nav-drawer-login" href="auth.html?mode=login" id="nav-login" data-initial-focus>Log in</a>
+          </div>
+          <div class="auth-nav nav-drawer-auth" id="auth-user" hidden>
+            <a class="btn btn-ghost nav-drawer-profile" href="profile.html" id="nav-profile" data-initial-focus>
+              <span class="user-avatar" id="user-avatar"></span>
+              <span class="user-name" id="user-name">Profile</span>
+            </a>
+          </div>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Light / dark mode">
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <a class="btn btn-primary nav-drawer-btn" href="index.html">Browse Homes</a>
+        <a class="btn btn-ghost nav-drawer-btn" href="listings.html">All Listings</a>
+        <a class="btn btn-ghost nav-drawer-btn" href="#contact" data-close-drawer>Contact</a>
+        <button type="button" class="btn btn-ghost nav-drawer-btn nav-drawer-logout" id="nav-logout" hidden>Log out</button>
+      </nav>
+    </aside>
+  </div>
+
+  <script src="profile.js" defer></script>
+</body>
+</html>

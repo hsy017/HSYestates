@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log In or Sign Up — HSYestates</title>
+  <meta name="description" content="Log in or create an HSYestates account to buy properties, submit offers, and manage your saved homes.">
+  <meta name="theme-color" content="#0A0A0B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23141416' stroke='%23D4AF37' stroke-width='1.5'/%3E%3Cpath d='M5.5 19.5 13.5 9.5 21.5 19.5' fill='none' stroke='%23D4AF37' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11.5 23 19 13.5 26.5 23' fill='none' stroke='%23F4F4F5' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = "dark";
+      try { t = localStorage.getItem("hsy-theme") || "dark"; } catch (e) {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+  <header class="site-header" id="top">
+    <div class="wrap header-bar">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#141416" stroke="var(--accent)" stroke-width="1.5"/>
+          <path d="M5.5 19.5 13.5 9.5 21.5 19.5" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M11.5 23 19 13.5 26.5 23" fill="none" stroke="#F4F4F5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo-wordmark"><strong>HSY</strong><span>ESTATES</span></span>
+      </a>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="index.html">Back to listings</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Light / dark mode">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="wrap auth-wrap">
+      <div class="auth-card">
+        <p class="eyebrow">Account access</p>
+        <h1 id="auth-heading">Welcome back</h1>
+        <p class="fine" id="auth-subcopy">Log in or create an account to purchase properties, submit offers, and sync your saved homes. Passwords are encrypted with scrypt on the server.</p>
+
+        <div class="auth-context" id="auth-context" hidden></div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" class="auth-tab is-active" role="tab" id="tab-login" aria-selected="true" data-auth-mode="login">Log In</button>
+          <button type="button" class="auth-tab" role="tab" id="tab-signup" aria-selected="false" data-auth-mode="signup">Sign Up</button>
+        </div>
+
+        <p class="auth-error" id="auth-error" role="alert" hidden></p>
+
+        <form id="login-form" class="stack auth-form">
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" required autocomplete="email" placeholder="you@email.com">
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="password-wrap">
+              <input name="password" type="password" required autocomplete="current-password" minlength="6" placeholder="Enter your password">
+              <button type="button" class="text-btn password-toggle" data-toggle-pass>Show</button>
+            </div>
+          </label>
+          <div class="auth-row">
+            <label class="check">
+              <input name="remember" type="checkbox" checked>
+              Keep me signed in
+            </label>
+            <button type="button" class="text-btn" id="demo-fill">Use demo account</button>
+          </div>
+          <button class="btn btn-primary auth-submit" type="submit">Log In</button>
+        </form>
+
+        <form id="signup-form" class="stack auth-form" hidden>
+          <label class="field">
+            <span>Full Name</span>
+            <input name="name" type="text" required autocomplete="name" maxlength="80" placeholder="Alex Morgan">
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" required autocomplete="email" placeholder="you@email.com">
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <div class="password-wrap">
+              <input name="password" type="password" required autocomplete="new-password" minlength="6" placeholder="At least 6 characters">
+              <button type="button" class="text-btn password-toggle" data-toggle-pass>Show</button>
+            </div>
+          </label>
+          <label class="field">
+            <span>Confirm Password</span>
+            <input name="confirmPassword" type="password" required autocomplete="new-password" minlength="6" placeholder="Re-enter password">
+          </label>
+          <button class="btn btn-primary auth-submit" type="submit">Create Account</button>
+        </form>
+
+        <div class="auth-foot">
+          <a class="text-btn" href="index.html">Continue browsing without signing in</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="auth.js" defer></script>
+</body>
+</html>

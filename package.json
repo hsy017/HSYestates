@@ -1,0 +1,13 @@
+{
+  "name": "hsyestates",
+  "version": "1.0.0",
+  "description": "HSYestates residential real estate web application with Node.js backend and scrypt password encryption.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
