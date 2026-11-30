@@ -8,7 +8,7 @@ const { promisify } = require("node:util");
 const scryptAsync = promisify(crypto.scrypt);
 
 const PORT = Number(process.env.PORT) || 3000;
-const HOST = process.env.HOST || "127.0.0.1";
+const HOST = process.env.HOST || "0.0.0.0";
 const ROOT_DIR = __dirname;
 const DATA_DIR = path.join(ROOT_DIR, "data");
 const DB_PATH = path.join(DATA_DIR, "db.json");
@@ -437,17 +437,8 @@ async function loadDb() {
       newsletter: Array.isArray(parsed.newsletter) ? parsed.newsletter : []
     };
   } catch (err) {
-    const demoPasswordHash = await hashPassword("password123");
     db = {
-      users: [
-        {
-          id: "user-demo",
-          name: "Demo Buyer",
-          email: "demo@hsyestates.com",
-          passwordHash: demoPasswordHash,
-          createdAt: Date.now()
-        }
-      ],
+      users: [],
       sessions: {},
       properties: structuredClone(INITIAL_PROPERTIES),
       savedByUser: {},
@@ -455,18 +446,6 @@ async function loadDb() {
       offers: [],
       newsletter: []
     };
-    await persistDb();
-  }
-
-  // Ensure demo account exists with hashed password
-  if (!db.users.some((u) => u.email.toLowerCase() === "demo@hsyestates.com")) {
-    db.users.unshift({
-      id: "user-demo",
-      name: "Demo Buyer",
-      email: "demo@hsyestates.com",
-      passwordHash: await hashPassword("password123"),
-      createdAt: Date.now()
-    });
     await persistDb();
   }
 
