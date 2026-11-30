@@ -449,6 +449,11 @@ async function loadDb() {
     await persistDb();
   }
 
+  // Remove demo account if it still exists in db (cleanup)
+  const demoBefore = db.users.length;
+  db.users = db.users.filter((u) => u.email.toLowerCase() !== "demo@hsyestates.com");
+  if (db.users.length !== demoBefore) await persistDb();
+
   // Ensure any newly added seed properties exist
   const existingIds = new Set(db.properties.map((p) => p.id));
   const missingSeeds = INITIAL_PROPERTIES.filter((p) => !existingIds.has(p.id));

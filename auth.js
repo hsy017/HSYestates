@@ -4,11 +4,6 @@ const AUTH_KEYS = {
   theme: "hsy-theme"
 };
 
-const DEMO_CREDENTIALS = {
-  email: "demo@hsyestates.com",
-  password: "password123"
-};
-
 function showError(message) {
   const el = document.getElementById("auth-error");
   if (!el) return;
@@ -148,13 +143,6 @@ function initAuth() {
       input.type = show ? "text" : "password";
       btn.textContent = show ? "Hide" : "Show";
     });
-  });
-
-  document.getElementById("demo-fill")?.addEventListener("click", () => {
-    const form = document.getElementById("login-form");
-    form.elements.email.value = DEMO_CREDENTIALS.email;
-    form.elements.password.value = DEMO_CREDENTIALS.password;
-    showError("");
   });
 
   document.getElementById("login-form").addEventListener("submit", async (event) => {
